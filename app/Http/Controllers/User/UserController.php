@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\Product;
+
+class UserController extends Controller
+{
+    /**
+     * Menampilkan daftar semua produk untuk pengguna.
+     */
+    public function index()
+    {
+        $products = Product::all();
+
+        return view('pages.user.index', compact('products'));
+    }
+}
